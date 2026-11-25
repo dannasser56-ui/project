@@ -10,13 +10,7 @@ public class Student {
         this.name = name;
     }
 
-    public void addStudent(String id, String name) {
-        if (findStudent(id) == null) {
-            students.add(new Student(id, name));
-            System.out.println("Student added ");
-        } else {
-            System.out.println("Student already exists");
-        }}
+    
 
     }
 
