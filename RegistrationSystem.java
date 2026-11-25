@@ -41,4 +41,28 @@ public class RegistrationSystem {
                 System.out.println( c.id +"  - "+c.name);
             }
         }
+        public void registerStudent(String studentId, String courseId) {
+            Student s = findStudent(studentId);
+            Course c = findCourse(courseId);
+
+            if (s == null || c == null) {
+                
+                System.out.println("Student registered for the course.");
+            } else  if (s.registeredCourses.contains(c)){
+                System.out.println("Student already registered for the course.");
+            } else {
+                s.registeredCourses.add(c);
+                System.out.println("Student registered for the course.");
+            }
+        }}
+        public void displayRegisteredCourses(String id){
+            Student s = findStudent(id);
+            if(s==null){
+                System.out.println ("student not found ");
+            }else {
+                for(Course c : s.registeredCourses){
+                    System.out.println(c.id+ " - " +c.name);
+                }
+            }
+        }
 }
